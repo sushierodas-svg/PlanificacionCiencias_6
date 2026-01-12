@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificación de Aprendizajes - Ciencias Naturales 6° Primaria</title>
+    <style>
+        :root {
+            --primary-orange: #db6015;
+            --primary-yellow: #f7be00;
+            --primary-blue: #244b5a;
+            --primary-red: #993921;
+            --bg-light: #f0f8ff;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue) 60%, var(--primary-orange) 100%);
+            color: var(--white);
+            padding: 2rem 5%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .school-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .course-info {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .course-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+            color: var(--primary-yellow);
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-orange);
+        }
+
+        h2 {
+            color: var(--primary-blue);
+            border-bottom: 2px solid var(--primary-yellow);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--primary-red);
+            margin-top: 2rem;
+        }
+
+        /* Tables General Styling */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fcfd;
+        }
+
+        tr:hover {
+            background-color: #fff8e1; /* Light yellow hover */
+        }
+
+        /* Curriculum Matrix Specifics */
+        .matrix-table th {
+            background: var(--primary-orange);
+        }
+        
+        .matrix-table td ul {
+            margin: 0;
+            padding-left: 1.2rem;
+        }
+
+        /* Lesson Plan Cards */
+        .lesson-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .lesson-header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lesson-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .lesson-number {
+            background-color: var(--primary-yellow);
+            color: var(--primary-blue);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .lesson-content table th {
+            background-color: #eef4f6;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+        }
+
+        /* Rubrics Section */
+        .rubric-container {
+            margin-top: 2rem;
+        }
+        
+        .rubric-title {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 0.8rem;
+            border-radius: 6px 6px 0 0;
+            font-weight: bold;
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .score-good { background-color: #d4edda; color: #155724; }
+        .score-bad { background-color: #f8d7da; color: #721c24; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Print Styles */
+        @media print {
+            body { background-color: white; }
+            header { background: white; color: black; border-bottom: 2px solid var(--primary-orange); box-shadow: none; }
+            .course-title { color: var(--primary-orange); }
+            section { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+            .lesson-header { background-color: #f0f0f0 !important; color: black !important; border-bottom: 1px solid #000; -webkit-print-color-adjust: exact; }
+            .lesson-number { border: 1px solid black; }
+            th { background-color: #ddd !important; color: black !important; -webkit-print-color-adjust: exact; }
+            tr:nth-child(even) { background-color: white !important; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="school-name">Colegio Escolaris Internacional</div>
+    <h1 class="course-title">Planificación de Aprendizajes</h1>
+    <div class="course-info">
+        <strong>Nivel:</strong> Primario | <strong>Grado:</strong> 6° Primaria | <strong>Área:</strong> Ciencias Naturales y Tecnología
+    </div>
+</header>
+
+<div class="container">
+
+    <section id="matriz">
+        <h2>Matriz de Competencias e Indicadores de Logro</h2>
+        <div class="table-responsive">
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th style="width: 5%">Lección</th>
+                        <th style="width: 8%">Duración</th>
+                        <th style="width: 25%">Competencia</th>
+                        <th style="width: 25%">Indicador de Logro</th>
+                        <th style="width: 37%">Contenido</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>1 semana</td>
+                        <td rowspan="2">1. Relaciona el origen y evolución de la vida, (procesos celulares, la herencia, reproducción, entre otros) con la interacción del ser humano con la naturaleza según los aportes de la ciencia y la cosmovisión de los Pueblos.</td>
+                        <td>1.1. Explica el origen de la Tierra y del Universo según las distintas cosmovisiones.</td>
+                        <td>
+                            <ul>
+                                <li>1.1.1. Explicación del origen de la tierra y del universo desde la cultura Judeo-Cristiana.</li>
+                                <li>1.1.2. Explicación del origen de la tierra y del universo desde la cultura Maya.</li>
+                                <li>1.1.3. Explicación del origen de la tierra y del universo según la teoría de la gran explosión (big bang).</li>
+                                <li>1.1.4. Explicación del origen de la tierra y del universo y su evolución con el origen de la vida.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>1 semana</td>
+                        <td>
+                            1.2. Explica la estructura y función celular.<br><br>
+                            1.3. Compara distintos tipos de células explicando su estructura, función y reproducción.
+                        </td>
+                        <td>
+                            <ul>
+                                <li>1.2.1. Descripción de la función de los organelos de la célula animal.</li>
+                                <li>1.2.2. Descripción de la función de los organelos de la célula vegetal. Los cloroplastos y la fotosíntesis.</li>
+                                <li>1.2.3. Demostración de la forma en que se organizan las células para formar los tejidos.</li>
+                                <li>1.2.4. Descripción de mitosis y meiosis.</li>
+                                <li>1.3.1. Diferenciación y similitud estructural entre célula animal y vegetal.</li>
+                                <li>1.3.2. Diferenciación y similitud funcional.</li>
+                                <li>1.3.3. Diferencias en la reproducción celular.</li>
+                                <li>1.3.4. Ilustración de tejidos animales y vegetales.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>1 semana</td>
+                        <td rowspan="2">1. Relaciona el origen y evolución de la vida... (continuación)</td>
+                        <td>1.4. Establece la relación entre genética y herencia.</td>
+                        <td>
+                            <ul>
+                                <li>1.4.1. Relación entre cromosomas y genes.</li>
+                                <li>1.4.2. Papel de los genes en características hereditarias.</li>
+                                <li>1.4.3. Importancia de los cromosomas en la determinación del sexo.</li>
+                                <li>1.4.4. Clasificación de los tipos de herencia.</li>
+                                <li>1.4.5. Importancia de la selección natural.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>1 semana</td>
+                        <td>1.5. Explica la interdependencia entre algunos seres vivos.</td>
+                        <td>
+                            <ul>
+                                <li>1.5.1. Identificación de tipos de parásitos.</li>
+                                <li>1.5.2. Ilustración de daños por parásitos.</li>
+                                <li>1.5.3. Prevención de parásitos.</li>
+                                <li>1.5.4. Explicación del Mutualismo.</li>
+                                <li>1.5.5. Ilustración de Simbiosis (hongo/alga).</li>
+                                <li>1.5.6. Ilustración del Comensalismo.</li>
+                                <li>1.5.7. Relaciones entre plantas, animales y humanos.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                     <tr>
+                        <td>5 - 6</td>
+                        <td>2 semanas</td>
+                        <td rowspan="2">2. Contrasta características, estructuras y funciones del ser humano, de los animales y de las plantas para comprender la razón de la diversidad biológica.</td>
+                        <td>
+                            2.1. Clasifica los seres vivos y explica sus características.<br><br>
+                            2.2. Describe las causas de la diversidad biológica.
+                        </td>
+                        <td>
+                            <ul>
+                                <li>2.1.1. Organización: unicelulares y pluricelulares.</li>
+                                <li>2.1.2. Vertebrados e invertebrados.</li>
+                                <li>2.1.3. Procariotas y eucariotas.</li>
+                                <li>2.1.4. Clasificación por beneficio (comestibles, medicinales, etc.).</li>
+                                <li>2.1.5. Sistema binario (reino, clase, especie, etc.).</li>
+                                <li>2.2.1. Integración de cromosomas/genes/ADN.</li>
+                                <li>2.2.2. Adaptación al medio ambiente.</li>
+                                <li>2.2.3. Cruces en especies.</li>
+                                <li>2.2.4. Beneficios de los injertos.</li>
+                                <li>2.2.5. Biotecnología y cruces genéticos.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>1 semana</td>
+                        <td>2.3. Establece la relación que existe entre la glándula, la hormona que produce y el funcionamiento del organismo.</td>
+                        <td>
+                            <ul>
+                                <li>2.3.1. Ubicación y funcionamiento de glándulas.</li>
+                                <li>2.3.2. Diferenciación glándulas masculinas vs femeninas.</li>
+                                <li>2.3.3. Función hormonal en el ser humano.</li>
+                                <li>2.3.4. Términos HIPO e HIPER.</li>
+                                <li>2.3.5. Enfermedades por disfunción glandular.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                     <tr>
+                        <td>8</td>
+                        <td>1 semana</td>
+                        <td rowspan="2">3. Describe la reproducción y el comportamiento ético con relación a la sexualidad como forma de conservar la salud y proteger la vida.</td>
+                        <td>
+                            3.1. Describe la estructura y funcionamiento del aparato reproductor masculino y femenino.<br><br>
+                            3.2. Relaciona la sexualidad con el embarazo.<br><br>
+                            3.3. Argumenta a favor de la ética en la sexualidad humana.
+                        </td>
+                        <td>
+                            <ul>
+                                <li>3.1.1. Estructura aparato masculino.</li>
+                                <li>3.1.2. Estructura aparato femenino.</li>
+                                <li>3.1.3. Diferenciación de funciones.</li>
+                                <li>3.1.4. Higiene y cuidado de órganos.</li>
+                                <li>3.2.1. Ovogénesis y espermatogénesis.</li>
+                                <li>3.2.2. Fecundación.</li>
+                                <li>3.2.3. Relación fecundación y embarazo.</li>
+                                <li>3.2.4. Períodos de gestación comparados.</li>
+                                <li>3.3.1 - 3.3.4. Ética, paternidad responsable, equidad de género.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>1 semana</td>
+                        <td>
+                            3.4. Identifica formas de prevenir infecciones de transmisión sexual.<br><br>
+                            3.5. Explica los efectos y consecuencias del VIH-SIDA.
+                        </td>
+                        <td>
+                            <ul>
+                                <li>3.4.1. Prevención de ITS.</li>
+                                <li>3.4.2. Efectos sociales de las ITS.</li>
+                                <li>3.5.1. Diferencia VIH vs SIDA.</li>
+                                <li>3.5.2. Formas de contagio.</li>
+                                <li>3.5.3. Prevención VIH.</li>
+                                <li>3.5.4. Trato afectivo a pacientes.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>1 semana</td>
+                        <td>4. Emite juicio crítico acerca del impacto que el consumo de drogas tiene en la salud humana.</td>
+                        <td>4.1. Relaciona el consumo de drogas con el contagio de algunas enfermedades.</td>
+                        <td>
+                            <ul>
+                                <li>4.1.1. Tipos de droga.</li>
+                                <li>4.1.2 - 4.1.3. Enfermedades asociadas.</li>
+                                <li>4.1.4. Afectación de salud física y mental.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>11-12</td>
+                        <td>2 semanas</td>
+                        <td>5. Propicia las condiciones necesarias para el consumo de una dieta variada que facilite la conservación de la salud.</td>
+                        <td>
+                            5.1. Describe las funciones de los nutrientes.<br><br>
+                            5.2. Describe el valor nutritivo y económico de la lactancia materna.<br><br>
+                            5.3. Demuestra la importancia de la nutrición.
+                        </td>
+                        <td>
+                            <ul>
+                                <li>5.1.1 - 5.1.2. Clasificación de nutrientes.</li>
+                                <li>5.1.3. Consumo de frutas y verduras.</li>
+                                <li>5.1.4. Consumo de lácteos y carnes.</li>
+                                <li>5.2.1 - 5.2.3. Beneficios lactancia materna.</li>
+                                <li>5.3.1. Hábitos nutricionales.</li>
+                                <li>5.3.3. Desnutrición, bulimia, anorexia.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>13-15</td>
+                        <td>3 semanas</td>
+                        <td>6. Emite juicio crítico acerca del impacto que la actividad humana y el crecimiento poblacional tienen en el deterioro ambiental.</td>
+                        <td>
+                            6.1. Relación entre ambiente sano y salud.<br>
+                            6.2. Actividad humana y desastres.<br>
+                            6.3. Reforestación.<br>
+                            6.4. Impacto demográfico.<br>
+                            6.5. Elementos poblacionales.
+                        </td>
+                        <td>
+                            <ul>
+                                <li>6.1.1. Ambiente sano vs contaminado.</li>
+                                <li>6.1.3. Reciclar y reusar.</li>
+                                <li>6.2.1. Crecimiento urbano.</li>
+                                <li>6.2.4. Prevención de desastres.</li>
+                                <li>6.3.2. Reforestación y aire.</li>
+                                <li>6.4.1. Desaparición áreas verdes.</li>
+                                <li>6.5.1. Morbilidad y mortalidad local.</li>
+                                <li>6.5.3. Migración e inmigración.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>16-18</td>
+                        <td>3 semanas</td>
+                        <td>7. Describe el desarrollo sostenible como una opción para conservar los recursos energéticos ante el crecimiento poblacional.</td>
+                        <td>
+                            7.1. Tipos de energía.<br>
+                            7.2. Desarrollo sostenible.<br>
+                            7.3. Calentamiento global.
+                        </td>
+                        <td>
+                            <ul>
+                                <li>7.1.1. Manifestaciones de energía.</li>
+                                <li>7.1.3. Energía potencial vs cinética.</li>
+                                <li>7.2.1. Ahorro energético.</li>
+                                <li>7.3.1. Causas Calentamiento Global.</li>
+                                <li>7.3.2. Efecto invernadero.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                     <tr>
+                        <td>19-24</td>
+                        <td>6 semanas</td>
+                        <td>8. Realiza la experimentación a partir del uso de la tecnología a su alcance, dentro de un proceso de investigación.</td>
+                        <td>
+                            8.1. Observación y predicción.<br>
+                            8.2. Experimentación.<br>
+                            8.3. Viajes espaciales.
+                        </td>
+                        <td>
+                            <ul>
+                                <li>8.1.1. Tipos de investigación.</li>
+                                <li>8.1.2. Método científico.</li>
+                                <li>8.2.1. Características conocimiento científico.</li>
+                                <li>8.3.1. Aportes viajes espaciales.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="actividades">
+        <h2>Organización de Actividades por Lección</h2>
+        
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">El origen del universo y de la tierra</span>
+                <span class="lesson-number">Lección 1</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Actividades de Aprendizaje</th>
+                            <th>Herramientas de Evaluación</th>
+                            <th width="15%">Valoración</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Guía didáctica, lecturas y videos.</li>
+                                    <li>Lectura comprensiva digital "El universo".</li>
+                                    <li>Gimnasia cerebral (respiración).</li>
+                                    <li>Lectura "Las galaxias" y Foro virtual "La creación del universo".</li>
+                                    <li>Preguntas interactivas (Genially/Wordwall).</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li>Preguntas digitales interactivas.</li>
+                                    <li>Textos interactivos (Canva/Genially).</li>
+                                    <li><strong>Hoja de trabajo digital "El universo":</strong> Revisión docente con rúbrica.</li>
+                                    <li>Autoevaluación en Genially.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">La Célula</span>
+                <span class="lesson-number">Lección 2</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Actividades de Aprendizaje</th>
+                            <th>Herramientas de Evaluación</th>
+                            <th width="15%">Valoración</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro virtual: ¿Qué es una célula?</li>
+                                    <li>Gimnasia cerebral "Guatemala".</li>
+                                    <li>Lectura comprensiva digital "La célula".</li>
+                                    <li>Preguntas interactivas de repaso.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li>Interacción en foro.</li>
+                                    <li>Textos interactivos.</li>
+                                    <li><strong>Tarea "Modelo de la célula":</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación Genially.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Genética y Herencia</span>
+                <span class="lesson-number">Lección 3</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Actividades de Aprendizaje</th>
+                            <th>Herramientas de Evaluación</th>
+                            <th width="15%">Valoración</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Video y Foro: ¿A quién te pareces de la familia?</li>
+                                    <li>Gimnasia cerebral.</li>
+                                    <li>Lectura "La herencia genética".</li>
+                                    <li>Investigación de vocabulario.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Investiga y escribe:</strong> Rúbrica de tareas.</li>
+                                    <li>Preguntas interactivas (Genially/Wordwall).</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Interdependencia entre seres vivos</span>
+                <span class="lesson-number">Lección 4</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro: "Comparte un ejemplo de interdependencia".</li>
+                                    <li>Lectura "Relaciones de interdependencia".</li>
+                                    <li>Gimnasia cerebral "Activa tu cerebro".</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Taller interrelaciones entre organismos:</strong> Rúbrica de tareas.</li>
+                                    <li>Preguntas interactivas y Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Organización de los seres vivos</span>
+                <span class="lesson-number">Lección 5</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro "Opino, comparto y aprendo".</li>
+                                    <li>Video interactivo "Otros tipos de organización".</li>
+                                    <li>Gimnasia cerebral rompecabezas.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Tarea "Organiza tus ideas" (Mapa mental):</strong> Rúbrica de tareas.</li>
+                                    <li>Preguntas interactivas y Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Reacciones de un organismo (Sistema Endocrino)</span>
+                <span class="lesson-number">Lección 6</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro ¡Los sustos!</li>
+                                    <li>Lectura sobre el sistema endocrino.</li>
+                                    <li>Gimnasia cerebral "Pausas vitales".</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Tarea (actividad de la guía):</strong> Rúbrica de tareas.</li>
+                                    <li>Preguntas interactivas y Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Aparato reproductor femenino y masculino</span>
+                <span class="lesson-number">Lección 7</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro "Somos diferentes".</li>
+                                    <li>Lectura "Conozcamos nuestro cuerpo".</li>
+                                    <li>Gimnasia cerebral (percusión corporal).</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Hoja de trabajo del aparato reproductor:</strong> Rúbrica de tareas.</li>
+                                    <li>Preguntas interactivas y Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">El proceso de reproducción humana</span>
+                <span class="lesson-number">Lección 8</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro ¿Qué es el embarazo?</li>
+                                    <li>Lectura y taller "Reproducción humana".</li>
+                                    <li>Gimnasia cerebral (7 ejercicios).</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Taller práctico (virtual):</strong> Rúbrica de tareas.</li>
+                                    <li>Preguntas interactivas y Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Enfermedades de transmisión sexual</span>
+                <span class="lesson-number">Lección 9</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro ¿Qué es una infección?</li>
+                                    <li>Lectura comprensiva ETS.</li>
+                                    <li>Gimnasia cerebral "Yoga".</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Tarea "Diagrama del semáforo":</strong> Rúbrica de tareas.</li>
+                                    <li>Preguntas interactivas y Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Las drogas</span>
+                <span class="lesson-number">Lección 10</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro virtual "Las drogas".</li>
+                                    <li>Lectura "Las drogas y su consumo".</li>
+                                    <li>Gimnasia cerebral "Beethoven rítmico".</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Taller análisis del consumo de drogas:</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Vida saludable</span>
+                <span class="lesson-number">Lección 11</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro ¿Qué es una vida saludable?</li>
+                                    <li>Lecturas sobre alimentación y nutrición adecuada.</li>
+                                    <li>Gimnasia cerebral (ritmos).</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Hoja de trabajo - Tabla nutricional:</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Los nutrientes</span>
+                <span class="lesson-number">Lección 12</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro sobre nutrientes diarios.</li>
+                                    <li>Lectura "Alimentos y nutrientes".</li>
+                                    <li>Gimnasia cerebral (manos).</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Taller "Aumenta tus conocimientos":</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">El ambiente y la salud</span>
+                <span class="lesson-number">Lección 13</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro: ¿Es importante el ambiente para la salud?</li>
+                                    <li>Gimnasia cerebral (Sonidos del mar).</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Taller "Veo, escucho y aprendo":</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Desastres naturales</span>
+                <span class="lesson-number">Lección 14</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro: Causas de desastres naturales.</li>
+                                    <li>Lectura "Desastres naturales".</li>
+                                    <li>Gimnasia cerebral.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Tarea "Biopronóstico":</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Crecimiento demográfico</span>
+                <span class="lesson-number">Lección 15</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro: Impacto del crecimiento demográfico.</li>
+                                    <li>Lectura "Demografía".</li>
+                                    <li>Gimnasia cerebral.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Tarea "Demografía":</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Tipos de energía</span>
+                <span class="lesson-number">Lección 16</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro: Mejorar el uso de energía eléctrica.</li>
+                                    <li>Lectura "Transformaciones energéticas".</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Tarea "Tipos de energía":</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Desarrollo sostenible</span>
+                <span class="lesson-number">Lección 17</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro: ¿Qué harías para mejorar el país?</li>
+                                    <li>Lectura "170 acciones para transformar nuestro mundo".</li>
+                                    <li>Gimnasia cerebral "textos locos".</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Taller sobre desarrollo sostenible:</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Calentamiento global</span>
+                <span class="lesson-number">Lección 18</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro: ¿Cómo colaborar con el planeta?</li>
+                                    <li>Lectura "Efecto invernadero".</li>
+                                    <li>Gimnasia cerebral (percepción visual).</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Taller "Relaciono":</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">La investigación</span>
+                <span class="lesson-number">Lección 19</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro: ¿La investigación es parte de la vida?</li>
+                                    <li>Gimnasia cerebral "El abecedario".</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Taller de ciencia:</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">El método científico</span>
+                <span class="lesson-number">Lección 20</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro: "Experimentos que han cambiado el mundo".</li>
+                                    <li>Lectura "El método científico".</li>
+                                    <li>Gimnasia cerebral (meditación).</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Experimento científico:</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>4 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">La observación</span>
+                <span class="lesson-number">Lección 21</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro: ¡Cuando observo!</li>
+                                    <li>Lectura "Tipos de observación".</li>
+                                    <li>Gimnasia cerebral (respiración).</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Tarea "La observación":</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>5 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+         <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">Tecnología e investigación</span>
+                <span class="lesson-number">Lección 22</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro: Beneficios de la tecnología.</li>
+                                    <li>Lectura "Tecnología e investigación".</li>
+                                    <li>Gimnasia cerebral (yoga visual).</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Tarea "Lo último en tecnología":</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>5 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">La experimentación científica</span>
+                <span class="lesson-number">Lección 23</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro "Científicos geniales".</li>
+                                    <li>Lectura "Cromatografía".</li>
+                                    <li>Gimnasia cerebral.</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Tarea "Cromatografía con papel":</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>5 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header">
+                <span class="lesson-title">En acción con la ciencia</span>
+                <span class="lesson-number">Lección 24</span>
+            </div>
+            <div class="lesson-content table-responsive">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <ul>
+                                    <li>Foro: ¿Es importante pensar en el bienestar de los demás?</li>
+                                    <li>Lectura "Plan de acción".</li>
+                                    <li>Gimnasia cerebral (relajación).</li>
+                                </ul>
+                            </td>
+                            <td>
+                                <ul>
+                                    <li><strong>Tarea "Elabora un plan de acción":</strong> Rúbrica de tareas.</li>
+                                    <li>Autoevaluación.</li>
+                                </ul>
+                            </td>
+                            <td><strong>5 puntos</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="rubricas">
+        <h2>Rúbricas de Evaluación</h2>
+
+        <div class="rubric-container">
+            <div class="rubric-title">1. Tareas en Línea (Nearpod/Interactivos) - Máx. 4 pts</div>
+            <div class="table-responsive">
+                <table>
+                    <tr>
+                        <th width="30%">Criterio</th>
+                        <th width="35%">1 punto (Cumple)</th>
+                        <th width="35%">0 puntos (No cumple)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Seguimiento de Instrucciones</strong></td>
+                        <td>Sigue todas las instrucciones (formato, fecha).</td>
+                        <td>No cumple o incompleto.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Claridad del Tema</strong></td>
+                        <td>Información clara, organizada y fácil de entender.</td>
+                        <td>Confusa, desorganizada.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Uso de Recursos Digitales</strong></td>
+                        <td>Utiliza herramientas relevantes (imágenes, videos).</td>
+                        <td>No usa recursos o son irrelevantes.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Originalidad y Creatividad</strong></td>
+                        <td>Enfoque original y personalizado.</td>
+                        <td>Repetitivo, poco esfuerzo.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="rubric-container">
+            <div class="rubric-title">2. Tareas Escritas o Hechas a Mano - Máx. 4 pts</div>
+            <div class="table-responsive">
+                <table>
+                    <tr>
+                        <th width="30%">Criterio</th>
+                        <th width="35%">1 punto (Cumple)</th>
+                        <th width="35%">0 puntos (No cumple)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Seguimiento de Instrucciones</strong></td>
+                        <td>Cumple contenido, formato y fecha.</td>
+                        <td>Parcial o incumplido.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Presentación y Legibilidad</strong></td>
+                        <td>Limpio, ordenado, caligrafía clara.</td>
+                        <td>Desordenado, tachaduras, difícil de leer.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Claridad del Tema</strong></td>
+                        <td>Aborda el tema de manera lógica y completa.</td>
+                        <td>Confuso o incompleto.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Calidad de la Fotografía</strong></td>
+                        <td>Nítida, bien iluminada, legible.</td>
+                        <td>Borrosa, oscura.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="rubric-container">
+            <div class="rubric-title">3. Videos, Podcasts y Presentaciones - Máx. 4 pts</div>
+            <div class="table-responsive">
+                <table>
+                    <tr>
+                        <th width="30%">Criterio</th>
+                        <th width="35%">1 punto (Cumple)</th>
+                        <th width="35%">0 puntos (No cumple)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Seguimiento de Instrucciones</strong></td>
+                        <td>Cumple duración, formato y contenido.</td>
+                        <td>Parcial o incumplido.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Claridad y Organización</strong></td>
+                        <td>Estructura lógica (intro, desarrollo, cierre).</td>
+                        <td>Confuso o sin estructura.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Recursos Técnicos</strong></td>
+                        <td>Edición, diseño y efectos adecuados.</td>
+                        <td>Sin herramientas técnicas o mal uso.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Creatividad y Calidad A/V</strong></td>
+                        <td>Original, buen audio/video.</td>
+                        <td>Mala calidad, sin cuidado.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="rubric-container">
+            <div class="rubric-title">4. Tareas Generales de Plataforma - Máx. 4 pts</div>
+            <div class="table-responsive">
+                <table>
+                    <tr>
+                        <th width="30%">Criterio</th>
+                        <th width="35%">1 punto (Cumple)</th>
+                        <th width="35%">0 puntos (No cumple)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Completar Actividades</strong></td>
+                        <td>Realiza todo (cuestionarios, videos, etc).</td>
+                        <td>Incompleto.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nombre Correcto</strong></td>
+                        <td>Escribe nombre completo donde se solicita.</td>
+                        <td>Sin nombre o con errores.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Seguir Instrucciones</strong></td>
+                        <td>Formato y tiempos correctos.</td>
+                        <td>Incorrecto.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Entregar Evidencia</strong></td>
+                        <td>Sube capturas/fotos a tiempo.</td>
+                        <td>Sin evidencia o fuera de tiempo.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Colegio Escolaris Internacional. Todos los derechos reservados.</p>
+    <p>Documento digitalizado para uso interno.</p>
+</footer>
+
+</body>
+</html>
